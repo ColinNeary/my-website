@@ -26,11 +26,12 @@ function Resume() {
 
       {available && (
         <>
-          <div className="resume-actions">
-            <a className="button primary" href={RESUME_URL} download={DOWNLOAD_NAME}>
+          <div className="text-pair resume-actions">
+            <a className="text-button" href={RESUME_URL} download={DOWNLOAD_NAME}>
               Download PDF
             </a>
-            <a className="button" href={RESUME_URL} target="_blank" rel="noreferrer">
+            <span className="text-divider" aria-hidden="true">|</span>
+            <a className="text-button" href={RESUME_URL} target="_blank" rel="noreferrer">
               Open in new tab
             </a>
           </div>

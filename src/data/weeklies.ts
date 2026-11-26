@@ -43,7 +43,7 @@ export const weeklies: WeeklyEntry[] = [
   {
     date: '2026-09-19',
     youtubeId: 'Ze9ffaeOLs4',
-    videoCaption: 'I like SirloinBurgers. Very creative idea. 8/10 video',
+    videoCaption: 'I like SirloinBurgers. Very creative idea. 10/10 video',
     reelId: 'DZLOUZ1vQAG',
     reelCaption: 'Very kind reel. 8/10',
   }

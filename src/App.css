@@ -254,23 +254,49 @@ main {
   border-top: 1px solid var(--border);
 }
 
-/* Projects and resume side by side, slightly smaller on phones so both still fit in one row */
-.home-links {
+/* Two actions as plain text split by a "|". The padding around each is invisible but still clickable.
+   Used on the home and resume pages. On phones the text shrinks with the screen so a pair still fits in one row. */
+.text-pair {
   display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
+  align-items: center;
+  font-size: 28px;
 
   @media (max-width: 600px) {
-    gap: 12px;
-
-    .button.big {
-      padding: 14px 16px;
-      font-size: 20px;
-    }
+    font-size: clamp(16px, 5.2vw, 20px);
   }
 }
 
-.button.big,
+.text-button {
+  padding: 18px;
+  color: var(--accent);
+  text-decoration: none;
+  text-underline-offset: 6px;
+  border-radius: 8px;
+
+  &:hover {
+    text-decoration: underline;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+  }
+  @media (max-width: 600px) {
+    padding-inline: 10px;
+  }
+}
+
+.text-divider {
+  color: var(--text);
+  user-select: none;
+}
+
+/* Pulled left so the home pair's first word lines up with the text above */
+.home-links {
+  margin-left: -18px;
+  @media (max-width: 600px) {
+    margin-left: -10px;
+  }
+}
+
 #counter .counter {
   padding: 18px 40px;
   font-size: 28px;

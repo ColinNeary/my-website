@@ -36,9 +36,12 @@ function Home() {
         <div className="home-photos" />
       </div>
 
-      <section className="home-section home-links">
-        <Link to="/portfolio" className="button primary big">Go to projects</Link>
-        <Link to="/resume" className="button big">Go to resume</Link>
+      <section className="home-section">
+        <div className="text-pair home-links">
+          <Link to="/portfolio" className="text-button">Projects</Link>
+          <span className="text-divider" aria-hidden="true">|</span>
+          <Link to="/resume" className="text-button">Resume</Link>
+        </div>
       </section>
 
       <section id="counter" className="home-section">
