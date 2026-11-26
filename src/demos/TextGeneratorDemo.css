@@ -18,7 +18,7 @@
   flex: 1 1 auto;
   padding: 10px 14px;
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
   color: var(--text);
   background: transparent;
   border: 0;
@@ -40,11 +40,11 @@
 
 .demo-panel {
   padding: 20px;
-  font-size: 16px;
+  font-size: 18px;
 
   h3 {
     margin: 0 0 8px;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 600;
     color: var(--text-h);
   }
@@ -52,31 +52,31 @@
 
 .demo-hint {
   margin: 0 0 12px;
-  font-size: 15px;
+  font-size: 18px;
 }
 
 .demo-hint-inline {
-  font-size: 14px;
+  font-size: 18px;
 }
 
 .demo-status {
   min-height: 1.5em;
   margin: 12px 0 0;
-  font-size: 15px;
+  font-size: 18px;
   color: var(--accent);
 }
 
 .demo-error {
   min-height: 1.5em;
   margin: 8px 0 0;
-  font-size: 15px;
+  font-size: 18px;
   color: #dc2626;
 }
 
 .demo-label {
   display: block;
   margin: 12px 0 4px;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--text-h);
 }
@@ -92,7 +92,7 @@
   display: inline-block;
   padding: 7px 16px;
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
   color: var(--accent);
   background: transparent;
   border: 1px solid var(--accent-border);
@@ -154,7 +154,7 @@ label.demo-button:has(+ .demo-file:focus-visible) {
   box-sizing: border-box;
   padding: 8px 10px;
   font: inherit;
-  font-size: 16px;
+  font-size: 18px;
   color: var(--text-h);
   background: var(--bg);
   border: 1px solid var(--border);
@@ -183,7 +183,7 @@ label.demo-button:has(+ .demo-file:focus-visible) {
   border-radius: 8px;
 
   dt {
-    font-size: 13px;
+    font-size: 16px;
   }
   dd {
     margin: 2px 0 0;
@@ -198,7 +198,7 @@ label.demo-button:has(+ .demo-file:focus-visible) {
   align-items: center;
   gap: 8px;
   margin-bottom: 16px;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .demo-columns {
@@ -221,13 +221,13 @@ label.demo-button:has(+ .demo-file:focus-visible) {
     color: var(--text-h);
   }
   li::marker {
-    font-size: 13px;
+    font-size: 16px;
   }
 }
 
 .demo-count {
   margin-left: 8px;
-  font-size: 13px;
+  font-size: 16px;
   color: var(--text);
 }
 
@@ -243,7 +243,7 @@ label.demo-button:has(+ .demo-file:focus-visible) {
 .demo-chip {
   padding: 5px 12px;
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
   color: var(--text-h);
   background: var(--code-bg);
   border: 1px solid var(--border);
@@ -268,7 +268,7 @@ label.demo-button:has(+ .demo-file:focus-visible) {
 
   legend {
     padding: 0 6px;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 600;
     color: var(--text-h);
   }
@@ -279,7 +279,7 @@ label.demo-button:has(+ .demo-file:focus-visible) {
   align-items: flex-start;
   gap: 8px;
   padding: 4px 0;
-  font-size: 15px;
+  font-size: 16px;
 
   input {
     margin-top: 5px;
@@ -301,7 +301,7 @@ label.demo-button:has(+ .demo-file:focus-visible) {
 .demo-output {
   margin: 12px 0 0;
   padding: 14px 16px;
-  font-size: 17px;
+  font-size: 18px;
   line-height: 150%;
   color: var(--text-h);
   background: var(--accent-bg);

@@ -42,7 +42,7 @@
 }
 
 .badge {
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -70,12 +70,12 @@
   min-width: 0;
 
   figcaption {
-    font-size: 16px;
+    font-size: 18px;
   }
 }
 
 .pick-label {
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -119,7 +119,7 @@
     right: 0;
     bottom: 0;
     padding: 28px 12px 10px;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 600;
     color: #fff;
     text-align: left;
@@ -170,6 +170,6 @@
   }
 
   figcaption {
-    font-size: 15px;
+    font-size: 18px;
   }
 }

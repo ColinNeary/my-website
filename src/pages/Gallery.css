@@ -5,15 +5,30 @@
   }
 }
 
+/* Rows of uncropped photos. Both a tile's starting width and its share of the spare space are proportional
+   to the photo's shape (--ratio = width / height), so wide photos get wide tiles and every tile in a row
+   ends up the same height. */
 .gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  --row-height: 240px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
   gap: 12px;
   margin: 24px 0 0;
   padding: 0;
   list-style: none;
+
+  li {
+    flex: var(--ratio) 1 calc(var(--ratio) * var(--row-height));
+    min-width: 0;
+  }
+  /* Soaks up the spare space in the last row, so a few leftover photos aren't blown up to fill it */
+  &::after {
+    content: '';
+    flex-grow: 1000000;
+  }
   @media (max-width: 600px) {
-    grid-template-columns: repeat(2, 1fr);
+    --row-height: 150px;
     gap: 8px;
   }
 }
@@ -41,8 +56,6 @@
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 1;
-    object-fit: cover;
   }
 }
 
@@ -91,7 +104,7 @@
     flex-direction: column;
     gap: 2px;
     text-align: center;
-    font-size: 15px;
+    font-size: 18px;
   }
 
   .lightbox-caption {
@@ -99,7 +112,7 @@
   }
   .lightbox-meta {
     color: rgba(255, 255, 255, 0.65);
-    font-size: 14px;
+    font-size: 16px;
   }
 }
 

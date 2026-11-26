@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { photos } from '../data/gallery'
 import { usePageTitle } from '../usePageTitle'
 import './Gallery.css'
@@ -48,13 +48,14 @@ function Gallery() {
         <>
           <ul className="gallery-grid">
             {photos.map((p, i) => (
-              <li key={p.id}>
+              // Each tile's width follows its photo's shape (see .gallery-grid in Gallery.css)
+              <li key={p.id} style={{ '--ratio': p.width / p.height } as CSSProperties}>
                 <button type="button" className="gallery-item" onClick={() => setOpenIndex(i)}>
                   <img
                     src={p.thumb}
                     alt={p.caption ?? `Photo ${i + 1}`}
-                    width={480}
-                    height={480}
+                    width={p.width}
+                    height={p.height}
                     loading="lazy"
                     decoding="async"
                   />

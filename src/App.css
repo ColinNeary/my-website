@@ -119,7 +119,7 @@ main {
 
 .theme-popover-label {
   padding: 6px 8px 4px;
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -132,7 +132,7 @@ main {
   border: 0;
   border-radius: 6px;
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
   text-align: left;
   color: var(--text-h);
   background: transparent;
@@ -176,18 +176,40 @@ main {
 
 /* Home */
 
-#hero {
-  padding: 32px 24px 8px;
+#home {
+  padding: 0 24px;
+  text-align: left;
+  @media (max-width: 1024px) {
+    padding: 0 16px;
+  }
 }
 
-.tagline {
-  font-size: 20px;
+/* Text on the left, room for pictures on the right; one column on narrow screens */
+.home-top {
+  display: grid;
+  grid-template-columns: minmax(0, 600px) minmax(0, 1fr);
+  gap: 48px;
+  @media (max-width: 800px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+#hero {
+  padding-top: 32px;
+}
+
+/* The playful word in the title. Its font is loaded in index.html for just these letters. */
+.flourish {
+  font-family: 'Lobster', cursive;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: normal;
   color: var(--accent);
 }
 
 .about {
-  max-width: 620px;
-  margin: 24px auto 0;
+  margin-top: 24px;
 }
 
 .hero-actions {
@@ -222,11 +244,47 @@ main {
   }
 }
 
-#counter {
-  margin-top: 40px;
+/* Each action under the intro is its own section: a divider, plenty of space, and a big button */
+.home-top {
+  margin-bottom: 56px;
+}
 
-  p {
-    margin-bottom: 8px;
+.home-section {
+  padding: 48px 0;
+  border-top: 1px solid var(--border);
+}
+
+/* Projects and resume side by side, slightly smaller on phones so both still fit in one row */
+.home-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+
+  @media (max-width: 600px) {
+    gap: 12px;
+
+    .button.big {
+      padding: 14px 16px;
+      font-size: 20px;
+    }
+  }
+}
+
+.button.big,
+#counter .counter {
+  padding: 18px 40px;
+  font-size: 28px;
+  border-radius: 10px;
+}
+
+#counter {
+  h2 {
+    margin: 0 0 20px;
+    font-size: 32px;
+  }
+
+  .counter {
+    margin: 0;
   }
 }
 
@@ -234,13 +292,9 @@ main {
 
 .site-footer {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   justify-content: center;
-  gap: 12px 24px;
   padding: 20px 24px;
   border-top: 1px solid var(--border);
-  font-size: 15px;
 }
 
 .socials {

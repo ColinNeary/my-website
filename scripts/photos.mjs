@@ -3,7 +3,7 @@
 //   npm run photos            process new or changed photos
 //   npm run photos -- --force re-encode everything
 //
-// For each photo this writes a ~1600px version and a square thumbnail (both WebP) into public/gallery/,
+// For each photo this writes a ~1600px version and a smaller thumbnail (both WebP) into public/gallery/,
 // strips camera and GPS metadata, applies the photo's rotation, and rewrites src/data/gallery.generated.json.
 // photos-original/ is gitignored, so your full-size originals never leave this machine.
 
@@ -18,7 +18,7 @@ const THUMB_DIR = `${OUT_DIR}/thumbs`
 const MANIFEST = 'src/data/gallery.generated.json'
 
 const FULL_SIZE = 1600 // longest edge, in pixels
-const THUMB_SIZE = 480 // square
+const THUMB_HEIGHT = 480 // thumbnails keep the photo's own shape
 
 const SUPPORTED = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.tif', '.tiff'])
 const force = process.argv.includes('--force')
@@ -103,10 +103,9 @@ for (const file of photos) {
   }
 
   if (isStale(thumbPath, input)) {
-    // 'attention' crops toward the most detailed part of the photo, which tends to keep faces in frame
     await sharp(input)
       .rotate()
-      .resize(THUMB_SIZE, THUMB_SIZE, { fit: 'cover', position: sharp.strategy.attention })
+      .resize({ height: THUMB_HEIGHT, withoutEnlargement: true })
       .webp({ quality: 72 })
       .toFile(thumbPath)
   }

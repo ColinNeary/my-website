@@ -16,7 +16,6 @@ function Footer() {
           </a>
         ))}
       </div>
-      <p>© {new Date().getFullYear()} Colin Neary</p>
     </footer>
   )
 }
