@@ -60,7 +60,7 @@ main {
   a {
     color: var(--text);
     text-decoration: none;
-    padding-bottom: 2px;
+    padding: 6px 0;
     border-bottom: 2px solid transparent;
     transition: color 0.2s, border-color 0.2s;
   }
@@ -86,7 +86,7 @@ main {
   width: 36px;
   height: 36px;
   padding: 0;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
   color: var(--text);
   background: transparent;
@@ -153,8 +153,8 @@ main {
 }
 
 .swatch {
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -269,15 +269,17 @@ main {
 .text-button {
   padding: 18px;
   color: var(--accent);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
   text-underline-offset: 6px;
   border-radius: 8px;
 
   &:hover {
-    text-decoration: underline;
+    text-decoration-thickness: 2px;
   }
   &:focus-visible {
     outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
   @media (max-width: 600px) {
     padding-inline: 10px;
@@ -306,7 +308,6 @@ main {
 #counter {
   h2 {
     margin: 0 0 20px;
-    font-size: 32px;
   }
 
   .counter {
@@ -325,14 +326,24 @@ main {
 
 .socials {
   display: flex;
-  gap: 16px;
+  gap: 8px;
 
   a {
     display: flex;
+    padding: 8px;
     color: var(--text);
     transition: color 0.2s;
   }
   a:hover {
     color: var(--accent);
   }
+}
+
+.site-name:focus-visible,
+.nav a:focus-visible,
+.socials a:focus-visible,
+.back-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
 }

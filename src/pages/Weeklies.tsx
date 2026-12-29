@@ -11,12 +11,12 @@ function formatDate(date: string) {
   })
 }
 
-function YouTubeEmbed({ videoId, lazy }: { videoId: string; lazy?: boolean }) {
+function YouTubeEmbed({ videoId, date, lazy }: { videoId: string; date: string; lazy?: boolean }) {
   return (
     <iframe
       className="youtube-embed"
       src={`https://www.youtube.com/embed/${videoId}`}
-      title="YouTube video player"
+      title={`YouTube video, week of ${formatDate(date)}`}
       loading={lazy ? 'lazy' : undefined}
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
       referrerPolicy="strict-origin-when-cross-origin"
@@ -26,10 +26,11 @@ function YouTubeEmbed({ videoId, lazy }: { videoId: string; lazy?: boolean }) {
 }
 
 // For videos that can't be embedded: the thumbnail, linking out to YouTube
-function YouTubeLink({ videoId }: { videoId: string }) {
+function YouTubeLink({ videoId, date }: { videoId: string; date: string }) {
   return (
     <a
       className="youtube-link"
+      aria-label={`Watch the YouTube video for the week of ${formatDate(date)} (opens in a new tab)`}
       href={`https://www.youtube.com/watch?v=${videoId}`}
       target="_blank"
       rel="noopener noreferrer"
@@ -40,12 +41,12 @@ function YouTubeLink({ videoId }: { videoId: string }) {
   )
 }
 
-function InstagramEmbed({ reelId, lazy }: { reelId: string; lazy?: boolean }) {
+function InstagramEmbed({ reelId, date, lazy }: { reelId: string; date: string; lazy?: boolean }) {
   return (
     <iframe
       className="instagram-embed"
       src={`https://www.instagram.com/reel/${reelId}/embed`}
-      title="Instagram reel"
+      title={`Instagram reel, week of ${formatDate(date)}`}
       loading={lazy ? 'lazy' : undefined}
       scrolling="no"
       allowFullScreen
@@ -59,15 +60,15 @@ function WeekPicks({ week, lazy }: { week: WeeklyEntry; lazy?: boolean }) {
       <figure className="pick pick-video">
         <span className="pick-label">YouTube Video</span>
         {week.youtubeEmbeddable === false ? (
-          <YouTubeLink videoId={week.youtubeId} />
+          <YouTubeLink videoId={week.youtubeId} date={week.date} />
         ) : (
-          <YouTubeEmbed videoId={week.youtubeId} lazy={lazy} />
+          <YouTubeEmbed videoId={week.youtubeId} date={week.date} lazy={lazy} />
         )}
         <figcaption>{week.videoCaption}</figcaption>
       </figure>
       <figure className="pick pick-reel">
         <span className="pick-label">Instagram Reel</span>
-        <InstagramEmbed reelId={week.reelId} lazy={lazy} />
+        <InstagramEmbed reelId={week.reelId} date={week.date} lazy={lazy} />
         <figcaption>{week.reelCaption}</figcaption>
       </figure>
     </div>

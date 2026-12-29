@@ -25,3 +25,16 @@
     display: none;
   }
 }
+
+@media print {
+  .site-header,
+  .site-footer,
+  .resume-actions {
+    display: none;
+  }
+  .resume-frame {
+    display: block;
+    height: 100vh;
+    border: 0;
+  }
+}

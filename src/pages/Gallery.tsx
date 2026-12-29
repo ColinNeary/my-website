@@ -53,7 +53,7 @@ function Gallery() {
                 <button type="button" className="gallery-item" onClick={() => setOpenIndex(i)}>
                   <img
                     src={p.thumb}
-                    alt={p.caption ?? `Photo ${i + 1}`}
+                    alt={p.caption ?? `Photo ${i + 1} of ${photos.length}${p.date ? `, taken ${p.date}` : ''}`}
                     width={p.width}
                     height={p.height}
                     loading="lazy"
@@ -89,7 +89,7 @@ function Gallery() {
                 <figure>
                   <img
                     src={photo.src}
-                    alt={photo.caption ?? `Photo ${openIndex + 1}`}
+                    alt={photo.caption ?? `Photo ${openIndex + 1} of ${photos.length}${photo.date ? `, taken ${photo.date}` : ''}`}
                     width={photo.width}
                     height={photo.height}
                   />

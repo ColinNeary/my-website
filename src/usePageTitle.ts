@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 
 const SITE_NAME = 'Colin Neary'
 
@@ -7,7 +7,7 @@ const SITE_NAME = 'Colin Neary'
 // `noindex` asks search engines to skip the page; the 404 page needs it because the host serves it
 // with a 200 status, which would otherwise make every mistyped URL look like a real page.
 export function usePageTitle(title?: string, { noindex = false } = {}) {
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.title = title ? `${title} - ${SITE_NAME}` : SITE_NAME
   }, [title])
 

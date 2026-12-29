@@ -109,7 +109,10 @@
 .back-link {
   display: inline-block;
   margin-top: 24px;
+  padding: 8px 0;
   color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .game-stage {
@@ -134,7 +137,7 @@
 .project-about,
 .project-controls-section {
   text-align: left;
-  max-width: 780px;
+  max-width: 720px;
   margin: 0 auto;
 }
 
@@ -199,7 +202,7 @@
   align-items: flex-start;
   gap: 20px 24px;
 
-  @media (max-width: 700px) {
+  @media (max-width: 900px) {
     flex-direction: column;
   }
 }

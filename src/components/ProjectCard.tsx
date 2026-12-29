@@ -47,7 +47,7 @@ function ProjectCard({ project }: { project: Project }) {
     >
       <div className="project-media">
         {project.thumbnail ? (
-          <img className="project-thumb" src={project.thumbnail} alt="" />
+          <img className="project-thumb" src={project.thumbnail} alt="" loading="lazy" decoding="async" width={4} height={3} />
         ) : (
           <div className="project-thumb placeholder">{project.title}</div>
         )}

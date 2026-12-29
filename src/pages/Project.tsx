@@ -17,7 +17,10 @@ function Project() {
     return (
       <section id="project">
         <h1>Project not found</h1>
-        <Link to="/portfolio">Back to Projects</Link>
+        <p>That project doesn't exist, or it may have moved.</p>
+        <div className="hero-actions">
+          <Link to="/portfolio" className="button primary">See all projects</Link>
+        </div>
       </section>
     )
   }
