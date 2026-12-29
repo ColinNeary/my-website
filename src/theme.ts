@@ -3,12 +3,12 @@ export type ThemeMode = 'system' | 'light' | 'dark'
 // Each accent has a darker shade for light mode and a lighter one for dark mode.
 // Keep these in sync with the [data-accent] blocks in index.css.
 export const accents = [
-  { id: 'purple', label: 'Purple', light: '#aa3bff', dark: '#c084fc' },
-  { id: 'blue', label: 'Blue', light: '#2563eb', dark: '#60a5fa' },
-  { id: 'teal', label: 'Teal', light: '#0d9488', dark: '#2dd4bf' },
-  { id: 'green', label: 'Green', light: '#15803d', dark: '#4ade80' },
-  { id: 'orange', label: 'Orange', light: '#c2410c', dark: '#fb923c' },
-  { id: 'rose', label: 'Rose', light: '#e11d48', dark: '#fb7185' },
+  { id: 'purple', label: 'Purple', light: '#9333ea', dark: '#c084fc' },
+  { id: 'blue', label: 'Blue', light: '#1d4ed8', dark: '#60a5fa' },
+  { id: 'teal', label: 'Teal', light: '#0f766e', dark: '#2dd4bf' },
+  { id: 'green', label: 'Green', light: '#166534', dark: '#4ade80' },
+  { id: 'orange', label: 'Orange', light: '#b33a0a', dark: '#fb923c' },
+  { id: 'rose', label: 'Rose', light: '#be123c', dark: '#fb7185' },
 ] as const
 
 export type Accent = (typeof accents)[number]['id']

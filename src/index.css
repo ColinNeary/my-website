@@ -4,8 +4,9 @@
   --text-h: #08060d;
   --bg: #fff;
   --border: #e5e4e7;
+  --border-strong: #8a8494;
   --code-bg: #f4f3ec;
-  --accent-light: #c2410c;
+  --accent-light: #b33a0a;
   --accent-dark: #fb923c;
   --accent: var(--accent-light);
   --accent-bg: color-mix(in srgb, var(--accent) 10%, transparent);
@@ -33,6 +34,7 @@
   --text-h: #f3f4f6;
   --bg: #16171d;
   --border: #2e303a;
+  --border-strong: #6b7280;
   --code-bg: #1f2028;
   --accent: var(--accent-dark);
   --accent-bg: color-mix(in srgb, var(--accent) 15%, transparent);
@@ -43,23 +45,23 @@
 
 /* Keep in sync with `accents` in src/theme.ts */
 :root[data-accent='blue'] {
-  --accent-light: #2563eb;
+  --accent-light: #1d4ed8;
   --accent-dark: #60a5fa;
 }
 :root[data-accent='teal'] {
-  --accent-light: #0d9488;
+  --accent-light: #0f766e;
   --accent-dark: #2dd4bf;
 }
 :root[data-accent='green'] {
-  --accent-light: #15803d;
+  --accent-light: #166534;
   --accent-dark: #4ade80;
 }
 :root[data-accent='purple'] {
-  --accent-light: #aa3bff;
+  --accent-light: #9333ea;
   --accent-dark: #c084fc;
 }
 :root[data-accent='rose'] {
-  --accent-light: #e11d48;
+  --accent-light: #be123c;
   --accent-dark: #fb7185;
 }
 
@@ -132,4 +134,12 @@ code {
 
 button {
   cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
