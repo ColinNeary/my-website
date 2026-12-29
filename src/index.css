@@ -49,7 +49,7 @@
   --accent-dark: #60a5fa;
 }
 :root[data-accent='teal'] {
-  --accent-light: #0f766e;
+  --accent-light: #0d6a63;
   --accent-dark: #2dd4bf;
 }
 :root[data-accent='green'] {
@@ -57,7 +57,7 @@
   --accent-dark: #4ade80;
 }
 :root[data-accent='purple'] {
-  --accent-light: #9333ea;
+  --accent-light: #7e22ce;
   --accent-dark: #c084fc;
 }
 :root[data-accent='rose'] {
